@@ -50,15 +50,21 @@ export const useScheduler = ({
     const totalSteps = getTotalSteps();
 
     while (nextNoteTimeRef.current < audioContext.currentTime + LOOK_AHEAD_TIME) {
+      const stepToSchedule = currentStepRef.current;
+      const timeToSchedule = nextNoteTimeRef.current;
+
       // Schedule audio for current step
-      callbacks.onScheduleStep(currentStepRef.current, nextNoteTimeRef.current);
+      callbacks.onScheduleStep(stepToSchedule, timeToSchedule);
+
+      // Schedule UI update to happen at the exact time the audio plays
+      const msUntilPlay = (timeToSchedule - audioContext.currentTime) * 1000;
+      window.setTimeout(() => {
+        callbacks.onUIUpdate(stepToSchedule);
+      }, Math.max(0, msUntilPlay));
 
       // Advance to next step
       nextNoteTimeRef.current += secondsPerStep;
       currentStepRef.current = (currentStepRef.current + 1) % totalSteps;
-
-      // Update UI (this will trigger less frequently)
-      callbacks.onUIUpdate(currentStepRef.current);
     }
 
     // Continue scheduling
