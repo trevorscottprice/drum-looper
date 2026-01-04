@@ -4,6 +4,9 @@ node_modules/
 # Build output
 dist/
 
+# Audio samples (hosted on S3)
+public/samples/*.wav
+
 # Environment variables
 .env
 .env.local
