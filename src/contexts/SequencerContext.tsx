@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 import { SequencerState, SequencerAction, Track, Cell, InstrumentCategory } from '../types';
-import { DEFAULT_BPM, DEFAULT_SUBDIVISIONS, DEFAULT_BARS, DEFAULT_VELOCITY, DEFAULT_CATEGORIES, INSTRUMENTS } from '../utils/constants';
+import { DEFAULT_BPM, DEFAULT_SUBDIVISIONS, DEFAULT_BARS, DEFAULT_SWING, DEFAULT_VELOCITY, DEFAULT_CATEGORIES, INSTRUMENTS } from '../utils/constants';
 
 const createDefaultCells = (count: number): Cell[] => {
   return Array(count).fill(null).map(() => ({
@@ -27,7 +27,8 @@ const initialState: SequencerState = {
   isPlaying: false,
   currentStep: 0,
   subdivisions: DEFAULT_SUBDIVISIONS,
-  bars: DEFAULT_BARS
+  bars: DEFAULT_BARS,
+  swing: DEFAULT_SWING
 };
 
 // Utility to resize cells array when grid size changes
@@ -153,6 +154,12 @@ const sequencerReducer = (state: SequencerState, action: SequencerAction): Seque
         currentStep: 0
       };
     }
+
+    case 'SET_SWING':
+      return {
+        ...state,
+        swing: action.swing
+      };
 
     case 'SET_PLAYING':
       return {

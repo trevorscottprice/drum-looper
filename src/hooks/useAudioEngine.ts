@@ -75,6 +75,7 @@ export const useAudioEngine = (): UseAudioEngineResult => {
     bpm: state.bpm,
     subdivisions: state.subdivisions,
     bars: state.bars,
+    swing: state.swing,
     callbacks: schedulerCallbacks,
     isPlaying: state.isPlaying
   });

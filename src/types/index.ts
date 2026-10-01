@@ -44,6 +44,7 @@ export interface SequencerState {
   currentStep: number;
   subdivisions: number;  // Steps per bar
   bars: number;          // Total bars
+  swing: number;         // 50 (straight) to 75 (hard swing)
 }
 
 export type SequencerAction =
@@ -56,5 +57,6 @@ export type SequencerAction =
   | { type: 'SET_BPM'; bpm: number }
   | { type: 'SET_SUBDIVISIONS'; subdivisions: number }
   | { type: 'SET_BARS'; bars: number }
+  | { type: 'SET_SWING'; swing: number }
   | { type: 'SET_PLAYING'; isPlaying: boolean }
   | { type: 'SET_CURRENT_STEP'; step: number };

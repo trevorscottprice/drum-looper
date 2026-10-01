@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { useSequencer } from '../contexts/SequencerContext';
 import { useSampleLoader } from './useSampleLoader';
 import { audioBufferToWav, downloadBlob } from '../utils/audioExport';
+import { getSwingOffset } from '../utils/swing';
 
 export interface UseExportResult {
   exportWav: (loopCount: number) => Promise<void>;
@@ -34,7 +35,7 @@ export const useExport = (): UseExportResult => {
 
     try {
       // Calculate timing
-      const { bpm, subdivisions, bars, tracks } = state;
+      const { bpm, subdivisions, bars, swing, tracks } = state;
       const totalSteps = subdivisions * bars;
       const stepDuration = 60 / (bpm * subdivisions); // BPM represents bars per minute
       const loopDuration = totalSteps * stepDuration;
@@ -56,7 +57,8 @@ export const useExport = (): UseExportResult => {
         const loopStartTime = loop * loopDuration;
 
         for (let step = 0; step < totalSteps; step++) {
-          const stepTime = loopStartTime + (step * stepDuration);
+          const stepTime = loopStartTime + (step * stepDuration) +
+            getSwingOffset(step, subdivisions, swing, stepDuration);
 
           tracks.forEach(track => {
             const cell = track.cells[step];

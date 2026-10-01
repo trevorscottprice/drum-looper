@@ -1,6 +1,7 @@
 import { useRef, useCallback, useEffect } from 'react';
 import { getAudioContext } from '../utils/audioContext';
 import { LOOK_AHEAD_TIME, SCHEDULE_INTERVAL } from '../utils/constants';
+import { getSwingOffset } from '../utils/swing';
 
 export interface SchedulerCallbacks {
   onScheduleStep: (step: number, time: number) => void;
@@ -18,6 +19,7 @@ interface UseSchedulerProps {
   bpm: number;
   subdivisions: number;
   bars: number;
+  swing: number;
   callbacks: SchedulerCallbacks;
   isPlaying: boolean;
 }
@@ -26,6 +28,7 @@ export const useScheduler = ({
   bpm,
   subdivisions,
   bars,
+  swing,
   callbacks,
   isPlaying
 }: UseSchedulerProps): UseSchedulerResult => {
@@ -51,7 +54,9 @@ export const useScheduler = ({
 
     while (nextNoteTimeRef.current < audioContext.currentTime + LOOK_AHEAD_TIME) {
       const stepToSchedule = currentStepRef.current;
-      const timeToSchedule = nextNoteTimeRef.current;
+      // nextNoteTimeRef stays on the straight grid; swing only shifts the played time
+      const timeToSchedule = nextNoteTimeRef.current +
+        getSwingOffset(stepToSchedule, subdivisions, swing, secondsPerStep);
 
       // Schedule audio for current step
       callbacks.onScheduleStep(stepToSchedule, timeToSchedule);
@@ -69,7 +74,7 @@ export const useScheduler = ({
 
     // Continue scheduling
     schedulerTimerRef.current = window.setTimeout(scheduler, SCHEDULE_INTERVAL);
-  }, [getSecondsPerStep, getTotalSteps, callbacks]);
+  }, [getSecondsPerStep, getTotalSteps, subdivisions, swing, callbacks]);
 
   const play = useCallback(() => {
     const audioContext = getAudioContext();

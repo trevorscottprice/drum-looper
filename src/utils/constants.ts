@@ -6,6 +6,13 @@ export const DEFAULT_BPM = 120;
 export const DEFAULT_SUBDIVISIONS = 4;
 export const DEFAULT_BARS = 2;
 export const DEFAULT_VELOCITY = 0.7;
+export const DEFAULT_SWING = 50;
+
+// Swing range (percent of a step pair taken by the first step)
+export const MIN_SWING = 50;
+export const MAX_SWING = 75;
+// Classic MPC / Roger Linn swing settings, plus 75% for a dotted shuffle
+export const SWING_PRESETS = [50, 54, 58, 62, 66, 71, 75];
 
 // BPM range
 export const MIN_BPM = 40;

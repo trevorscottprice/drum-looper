@@ -69,6 +69,7 @@ The built files will be in the `dist/` directory.
 5. **Configure Grid**:
    - Set subdivisions (4, 8, 16, or 32 steps per measure)
    - Set measures (1-8 measures)
+   - Set swing (50% = straight, ~67% = triplet feel, 75% = hard swing)
 6. **Set Tempo**: Adjust BPM (40-240)
 7. **Play**: Click the play button to start the loop
 8. **Edit Live**: Change patterns while playing (changes apply next loop)
@@ -164,6 +165,8 @@ Calculate arbitrary time signatures:
 - Example: 14 subdivisions × 1 measure = 7/8 time (14 sixteenth notes = 7 eighth notes)
 - Example: 20 subdivisions × 1 measure = 5/4 time
 
+Swing delays every second step within a bar. Pairs restart at each bar line, so with an odd subdivision count (e.g. 7 subdivisions for 7/8) the last step of the bar stays straight.
+
 ### Audio Pipeline
 
 ```
@@ -189,12 +192,10 @@ Each note creates:
 
 - Maximum 10 tracks
 - No pattern save/load (future feature)
-- No swing/groove settings (future feature)
 
 ## Future Enhancements
 
 - Pattern save/load (localStorage + file export)
-- Swing/groove settings
 - Individual track volume/mute/solo
 - Pattern presets
 - MIDI input/output
