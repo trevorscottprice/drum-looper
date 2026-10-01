@@ -1,8 +1,9 @@
 // Sample configuration
-// Change this to use local samples during development or S3 for production
 
-// For S3 hosted samples (production)
-export const SAMPLE_BASE_URL = 'https://trevorprice-website-assets.s3.us-west-2.amazonaws.com';
+const S3_SAMPLE_URL = 'https://trevorprice-website-assets.s3.us-west-2.amazonaws.com';
 
-// For local development, uncomment this instead:
-// export const SAMPLE_BASE_URL = '/samples';
+// In dev, samples go through the Vite proxy (see vite.config.ts) because the
+// bucket's CORS rules don't allow localhost origins.
+export const SAMPLE_BASE_URL = import.meta.env.DEV
+  ? `${import.meta.env.BASE_URL}s3-samples`
+  : S3_SAMPLE_URL;
